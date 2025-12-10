@@ -1,0 +1,126 @@
+# Module 1: The Robotic Nervous System (ROS 2)
+
+This chapter will introduce the fundamental concepts of ROS 2.
+
+## The ROS 2 Graph
+
+![ROS 2 Architecture](/img/module1/ros2_architecture.svg)
+
+At the heart of any ROS 2 system is a network of processes called **nodes**. These nodes communicate with each other over a network, forming what is known as the ROS 2 graph. The graph is the backbone of your robot's nervous system, allowing different parts of your robot's software to exchange information and work together.
+
+### Nodes
+
+A **node** is the smallest unit of computation in ROS 2. Think of it as a small, specialized program that performs a single task. For example, you might have one node for reading sensor data from a camera, another for processing that data to detect objects, and a third for controlling the robot's motors. Each node in a ROS 2 system should be responsible for a single, well-defined purpose.
+
+### Topics
+
+Nodes communicate by publishing and subscribing to **topics**. A topic is a named bus over which nodes exchange messages. When a node has data to share (like a camera image or a sensor reading), it **publishes** that data as a message to a topic. Other nodes that are interested in that data can **subscribe** to the topic to receive the messages. This publisher-subscriber pattern is the primary mode of communication in ROS 2.
+
+### Services
+
+While topics are great for continuous streams of data, sometimes you need a request-response style of communication. This is where **services** come in. A service has two parts: a server that provides a service, and a client that uses the service. The client sends a request message to the server and waits for a response. This is a synchronous form of communication, in contrast to the asynchronous nature of topics.
+
+### Actions
+
+**Actions** are similar to services, but they are designed for long-running tasks. Like services, they use a client-server model. However, actions provide feedback during their execution and are cancelable. This makes them ideal for tasks like navigating to a goal, which might take a significant amount of time and where you want to receive updates along the way.
+
+## Hands-On Exercise: Your First Pub/Sub System
+
+![Publisher/Subscriber Diagram](/img/module1/pub_sub_diagram.svg)
+
+Now, let's get our hands dirty and create a simple publisher/subscriber system.
+
+1.  **Open two new terminals.**
+
+2.  **In the first terminal, run the publisher node:**
+    ```bash
+    python src/ros2_examples/m1_publisher.py
+    ```
+    You should see output like this, indicating that the node is publishing messages:
+    ```
+    [INFO] [minimal_publisher]: Publishing: "Hello World: 0"
+    [INFO] [minimal_publisher]: Publishing: "Hello World: 1"
+    ...
+    ```
+
+3.  **In the second terminal, run the subscriber node:**
+    ```bash
+    python src/ros2_examples/m1_subscriber.py
+    ```
+    You should see output like this, indicating that the node is receiving the messages from the publisher:
+    ```
+    [INFO] [minimal_subscriber]: I heard: "Hello World: 0"
+    [INFO] [minimal_subscriber]: I heard: "Hello World: 1"
+    ...
+    ```
+
+Congratulations! You have successfully created and run your first ROS 2 publisher and subscriber.
+
+## Modeling Your Robot with URDF
+
+![URDF Structure](/img/module1/urdf_structure.svg)
+
+URDF stands for **Unified Robot Description Format**, and it is an XML format for representing a robot model. In ROS, URDF is the standard way to describe the physical structure of a robot.
+
+A URDF file consists of a set of **links** and **joints**.
+
+*   **Links**: These are the rigid parts of the robot, like the body, arms, and wheels.
+*   **Joints**: These connect the links and define how they can move relative to each other.
+
+Here is a very simple example of a URDF file:
+```xml
+<robot name="simple_robot">
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <cylinder length="0.6" radius="0.2"/>
+      </geometry>
+    </visual>
+  </link>
+</robot>
+```
+This URDF defines a single link called `base_link` with a cylindrical shape.
+
+### Visualizing Your URDF
+
+You can visualize your URDF model in **Rviz**, the ROS 2 visualizer.
+
+1.  **Open a new terminal.**
+
+2.  **Launch the `robot_state_publisher` node.** This node reads the URDF file and publishes the robot's state to the `/robot_description` topic.
+
+    ```bash
+    ros2 launch urdf_launch urdf_launch.py urdf_path:=src/ros2_examples/simple_humanoid.urdf
+    ```
+
+3.  **Open another new terminal and launch Rviz.**
+
+    ```bash
+    rviz2
+    ```
+
+4.  **In Rviz, add a "RobotModel" display.** You should now see your simple humanoid robot model in the Rviz window.
+
+## Troubleshooting
+
+### `command not found`
+
+If you get a `command not found` error when trying to run `ros2` or `python`, it likely means that you have not sourced the ROS 2 setup files. Make sure you run the following command in every new terminal you open:
+
+```bash
+source /opt/ros/humble/setup.bash
+```
+
+### Network Issues
+
+ROS 2 uses a discovery protocol to find other nodes on the network. If your nodes are not communicating, it could be due to a firewall or other network configuration issue. Make sure that your firewall is not blocking the ports that ROS 2 uses for discovery.
+
+## Further Reading
+
+*   [ROS 2 Documentation](https://docs.ros.org/en/humble/index.html)
+*   [URDF Tutorial](http://wiki.ros.org/urdf/Tutorials)
+
+
+
+
+
