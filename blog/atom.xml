@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-    <id>https://Tayyaba10.github.io/ai-humanoid-robotics-book/blog</id>
+    <id>https://Tayyaba10.github.io/Ai-humanoid-robotics-book/blog</id>
     <title>My AI Book Blog</title>
-    <updated>2025-12-10T18:35:06.211Z</updated>
+    <updated>2025-12-10T18:50:29.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
-    <link rel="alternate" href="https://Tayyaba10.github.io/ai-humanoid-robotics-book/blog"/>
+    <link rel="alternate" href="https://Tayyaba10.github.io/Ai-humanoid-robotics-book/blog"/>
     <subtitle>My AI Book Blog</subtitle>
-    <icon>https://Tayyaba10.github.io/ai-humanoid-robotics-book/img/favicon.ico</icon>
+    <icon>https://Tayyaba10.github.io/Ai-humanoid-robotics-book/img/favicon.ico</icon>
     <entry>
         <title type="html"><![CDATA[Welcome]]></title>
-        <id>https://Tayyaba10.github.io/ai-humanoid-robotics-book/blog/welcome</id>
-        <link href="https://Tayyaba10.github.io/ai-humanoid-robotics-book/blog/welcome"/>
-        <updated>2025-12-10T18:35:06.211Z</updated>
+        <id>https://Tayyaba10.github.io/Ai-humanoid-robotics-book/blog/welcome</id>
+        <link href="https://Tayyaba10.github.io/Ai-humanoid-robotics-book/blog/welcome"/>
+        <updated>2025-12-10T18:50:29.000Z</updated>
         <summary type="html"><![CDATA[Hello and welcome to the AI Humanoid Robotics Book blog!]]></summary>
         <content type="html"><![CDATA[<p>Hello and welcome to the AI Humanoid Robotics Book blog!</p>]]></content>
         <category label="hello" term="hello"/>
