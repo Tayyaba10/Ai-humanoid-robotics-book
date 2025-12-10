@@ -42,14 +42,14 @@ const config = {
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
           editUrl:
-            'https://github.com/Tayyaba10/Ai-humanoid-robotics-book/tree/main/packages/create-docusaurus/templates/shared/',
+            'https://github.com/Tayyaba10/ai-humanoid-robotics-book/tree/main/packages/create-docusaurus/templates/shared/'
         },
         blog: {
           showReadingTime: true,
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
-          editUrl:
-            'https://github.com/Tayyaba10/Ai-humanoid-robotics-book/tree/main/packages/create-docusaurus/templates/shared/',
+          editUrl: 
+             'https://github.com/Tayyaba10/ai-humanoid-robotics-book/edit/main/docs/',
         },
         theme: {
           customCss: require.resolve('./src/css/custom.css'),

@@ -28,7 +28,8 @@ description: "Task list for feature implementation"
 **Purpose**: Create the basic directory structure for this module.
 
 - [X] T001 Create directory for Module 1 content at `docs/module1/`
-- [X] T002 Create directory for Module 1 assets at `static/img/module1/`
+*   [X] T002 Create directory for Module 1 assets at `static/img/module1/`
+*   [ ] T002.5 [P] Create ROS 2 package 'my_ros2_package' using 'ros2 pkg create --build-type ament_python my_ros2_package --dependencies rclpy std_msgs'
 
 ---
 
@@ -101,7 +102,8 @@ description: "Task list for feature implementation"
 - [X] T019 Add a "Troubleshooting" section for common environment setup issues in `docs/module1/ros2-fundamentals.mdx`
 - [X] T020 Add citations to official ROS 2 documentation in `docs/module1/ros2-fundamentals.mdx`
 - [X] T021 Review the entire chapter for clarity, grammar, and adherence to the 1500-2500 word count.
-- [X] T022 Run a local Docusaurus build (`npm run build`) to validate all content, links, and assets for Module 1.
+*   [X] T022 Run a local Docusaurus build (`npm run build`) to validate all content, links, and assets for Module 1.
+*   [ ] T022.5 Verify ROS 2 package reproducibility by setting up/using a documented environment (e.g., Docker) and ensuring all examples run.
 
 ---
 

@@ -11,11 +11,11 @@ The primary requirement for this feature is to introduce the fundamental concept
 
 ## Technical Context
 
-**Language/Version**: Python 3.x with `rclpy` (ROS 2 Python client library). ROS 2 Humble Hawksbill distribution.
+**Language/Version**: Python 3.10 with `rclpy` (ROS 2 Python client library). ROS 2 Humble Hawksbill distribution.
 **Primary Dependencies**: ROS 2 core packages, `rclpy`, `urdf_parser_py` (for URDF parsing/generation/visualization in Rviz/Gazebo), Docusaurus (for content formatting and deployment).
 **Storage**: N/A (Content is primarily markdown files, code examples, and static assets).
 **Testing**: `pytest` (for Python ROS 2 nodes), manual verification of URDF models in `Rviz`/simulation, manual execution of ROS 2 commands, Docusaurus build validation.
-**Target Platform**: Primary: Linux (Ubuntu-based for ROS 2). Secondary: Notes on Windows/macOS compatibility where applicable.
+**Target Platform**: Primary: Linux (Ubuntu 22.04 LTS (Jammy Jellyfish) for ROS 2 Humble Hawksbill). Secondary: Notes on Windows/macOS compatibility where applicable.
 **Project Type**: Documentation/Tutorial (Docusaurus site with embedded code and diagrams).
 **Performance Goals**: N/A (not a performance-critical application; focus is on clarity, correctness, and reproducibility of examples).
 **Constraints**: Word count 1500-2500 per chapter, Markdown (MDX) format, inclusion of diagrams, citation of official documentation.
