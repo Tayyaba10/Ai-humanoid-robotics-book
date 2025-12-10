@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
     <channel>
         <title>My AI Book Blog</title>
-        <link>https://Tayyaba10.github.io/Ai-humanoid-robotics-book/blog</link>
+        <link>https://Tayyaba10.github.io/ai-humanoid-robotics-book/blog</link>
         <description>My AI Book Blog</description>
         <lastBuildDate>Wed, 10 Dec 2025 18:50:29 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
@@ -10,8 +10,8 @@
         <language>en</language>
         <item>
             <title><![CDATA[Welcome]]></title>
-            <link>https://Tayyaba10.github.io/Ai-humanoid-robotics-book/blog/welcome</link>
-            <guid>https://Tayyaba10.github.io/Ai-humanoid-robotics-book/blog/welcome</guid>
+            <link>https://Tayyaba10.github.io/ai-humanoid-robotics-book/blog/welcome</link>
+            <guid>https://Tayyaba10.github.io/ai-humanoid-robotics-book/blog/welcome</guid>
             <pubDate>Wed, 10 Dec 2025 18:50:29 GMT</pubDate>
             <description><![CDATA[Hello and welcome to the AI Humanoid Robotics Book blog!]]></description>
             <content:encoded><![CDATA[<p>Hello and welcome to the AI Humanoid Robotics Book blog!</p>]]></content:encoded>
