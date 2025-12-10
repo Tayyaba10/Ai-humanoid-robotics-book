@@ -11,11 +11,11 @@ The primary requirement for this feature is to guide readers through setting up 
 
 ## Technical Context
 
-**Language/Version**: Python 3.x, C++ (for Gazebo plugins if needed), ROS 2 Humble Hawksbill.
+**Language/Version**: Python 3.10, C++ (for Gazebo plugins if needed), ROS 2 Humble Hawksbill.
 **Primary Dependencies**: ROS 2 core packages, Gazebo (simulation engine), Unity (visualization engine), `ros_gz_bridge` (for ROS 2 - Gazebo communication), `ROS-Unity-Bridge` (or similar for ROS 2 - Unity communication), URDF/SDF.
 **Storage**: N/A (Content primarily markdown, code examples, simulation assets like `.world`, `.sdf`, `.urdf` files, Unity project files).
 **Testing**: Manual simulation verification in Gazebo and Unity, ROS 2 topic echo/monitor, `pytest` for any custom ROS 2 nodes.
-**Target Platform**: Linux (Ubuntu-based for ROS 2 & Gazebo), Windows/macOS for Unity development (cross-platform Unity builds possible).
+**Target Platform**: Linux (Ubuntu 22.04 LTS (Jammy Jellyfish) for ROS 2 Humble Hawksbill and Gazebo). Windows/macOS for Unity development (cross-platform Unity builds possible).
 **Project Type**: Documentation/Tutorial (Docusaurus site with embedded code, simulation setup, and diagrams/screenshots).
 **Performance Goals**: Real-time simulation in Gazebo for basic humanoid model, smooth visualization in Unity (e.g., 30-60 FPS).
 **Constraints**: Word count 1500-2500 per chapter, Markdown (MDX) format, inclusion of screenshots, citation of official documentation.

@@ -11,11 +11,11 @@ The primary requirement for this feature is to integrate Vision-Language-Action 
 
 ## Technical Context
 
-**Language/Version**: Python 3.x, ROS 2 Humble Hawksbill.
+**Language/Version**: Python 3.10, ROS 2 Humble Hawksbill.
 **Primary Dependencies**: OpenAI Whisper API (for speech-to-text), ROS 2 core packages, `rclpy`, existing perception, navigation, and manipulation stacks (from previous modules or standard ROS 2 packages), a custom "Cognitive Planner" ROS 2 node, simulation environment (established in previous modules, e.g., Gazebo/Unity or Isaac Sim).
 **Storage**: N/A (Content primarily markdown, code examples, configuration files for cognitive planner). OpenAI API Key (environment variable).
 **Testing**: End-to-end simulation verification in Isaac Sim (or Unity/Gazebo), ROS 2 topic echo/monitor, `pytest` for custom ROS 2 nodes (Whisper integration, Cognitive Planner), validation of natural language command parsing and action plan generation.
-**Target Platform**: Linux (Ubuntu-based for ROS 2 & simulation), potentially NVIDIA GPU hardware for Isaac Sim, any platform with microphone access for Whisper integration.
+**Target Platform**: Linux (Ubuntu 22.04 LTS for ROS 2 & simulation), potentially NVIDIA GPU hardware for Isaac Sim, any platform with microphone access for Whisper integration.
 **Project Type**: Documentation/Tutorial (Docusaurus site with embedded code, simulation setup, and diagrams/screenshots).
 **Performance Goals**: Low latency for voice-to-action (less than 3 seconds for transcription and command execution), reliable parsing of natural language commands.
 **Constraints**: Word count 1500-2500 per chapter, Markdown (MDX) format, inclusion of screenshots, diagrams, and sample code, citation of Whisper, GPT, ROS 2, and Isaac documentation. OpenAI API key must be accessed via environment variables.

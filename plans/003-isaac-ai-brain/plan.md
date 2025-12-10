@@ -11,11 +11,11 @@ The primary requirement for this feature is to explore and implement AI percepti
 
 ## Technical Context
 
-**Language/Version**: Python 3.x, C++ (for performance-critical Isaac ROS components), ROS 2 Humble Hawksbill.
+**Language/Version**: Python 3.10, C++ (for performance-critical Isaac ROS components), ROS 2 Humble Hawksbill.
 **Primary Dependencies**: NVIDIA Isaac Sim (for photorealistic simulation), Isaac ROS (for perception/navigation packages like VSLAM, Nav2), `Isaac Gym` (for RL training), NVIDIA Omniverse (platform for Isaac Sim), Docker/Containerization (for deployment consistency).
 **Storage**: N/A (Content primarily markdown, code examples, Isaac Sim project files, trained AI models).
 **Testing**: Simulation verification in Isaac Sim, ROS 2 topic echo/monitor, `pytest` for custom ROS 2 nodes, evaluation of trained RL models, validation of sim-to-real transfer on target hardware (e.g., NVIDIA Jetson).
-**Target Platform**: Primary: Linux (Ubuntu-based for ROS 2, Isaac Sim, Isaac ROS). NVIDIA GPU hardware is mandatory. Target edge hardware for deployment (e.g., NVIDIA Jetson).
+**Target Platform**: Primary: Linux (Ubuntu 22.04 LTS for ROS 2, Isaac Sim, Isaac ROS). NVIDIA GPU hardware is mandatory. Target edge hardware for deployment (e.g., NVIDIA Jetson).
 **Project Type**: Documentation/Tutorial (Docusaurus site with embedded code, Isaac Sim setup, and diagrams/screenshots).
 **Performance Goals**: Real-time photorealistic simulation, efficient AI inference on edge hardware, fast reinforcement learning training loops.
 **Constraints**: Word count 1500-2500 per chapter, Markdown (MDX) format, inclusion of diagrams/screenshots of perception and navigation pipeline, citation of NVIDIA Isaac documentation and ROS 2 tutorials.
