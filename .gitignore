@@ -4,6 +4,7 @@ dist/
 build/
 *.log
 .env*
+.docusaurus/ # Added to ignore Docusaurus cache/temp folder
 
 # Python
 __pycache__/
