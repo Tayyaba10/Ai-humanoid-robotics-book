@@ -1,0 +1,38 @@
+{
+  "blogPosts": [
+    {
+      "id": "welcome",
+      "metadata": {
+        "permalink": "/Ai-humanoid-robotics-book/blog/welcome",
+        "editUrl": "https://github.com/Tayyaba10/Ai-humanoid-robotics-book/edit/main/docs/blog/welcome.md",
+        "source": "@site/blog/welcome.md",
+        "title": "Welcome",
+        "description": "Hello and welcome to the AI Humanoid Robotics Book blog!",
+        "date": "2025-12-10T18:50:29.000Z",
+        "formattedDate": "December 10, 2025",
+        "tags": [
+          {
+            "label": "hello",
+            "permalink": "/Ai-humanoid-robotics-book/blog/tags/hello"
+          },
+          {
+            "label": "docusaurus",
+            "permalink": "/Ai-humanoid-robotics-book/blog/tags/docusaurus"
+          }
+        ],
+        "readingTime": 0.05,
+        "hasTruncateMarker": false,
+        "authors": [],
+        "frontMatter": {
+          "slug": "welcome",
+          "title": "Welcome",
+          "tags": [
+            "hello",
+            "docusaurus"
+          ]
+        }
+      },
+      "content": "Hello and welcome to the AI Humanoid Robotics Book blog!"
+    }
+  ]
+}

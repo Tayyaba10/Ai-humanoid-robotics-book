@@ -1,0 +1,101 @@
+{
+  "pluginId": "default",
+  "version": "current",
+  "label": "Next",
+  "banner": null,
+  "badge": false,
+  "noIndex": false,
+  "className": "docs-version-current",
+  "isLast": true,
+  "docsSidebars": {
+    "bookSidebar": [
+      {
+        "type": "category",
+        "label": "Module 1: The Robotic Nervous System",
+        "items": [
+          {
+            "type": "link",
+            "label": "Module 1: The Robotic Nervous System (ROS 2)",
+            "href": "/ai-humanoid-robotics-book/docs/module1/ros2-fundamentals",
+            "docId": "module1/ros2-fundamentals"
+          }
+        ],
+        "collapsed": true,
+        "collapsible": true
+      },
+      {
+        "type": "category",
+        "label": "Module 2: The Digital Twin",
+        "items": [
+          {
+            "type": "link",
+            "label": "Module 2: The Digital Twin (Gazebo & Unity)",
+            "href": "/ai-humanoid-robotics-book/docs/module2/digital-twin-simulation",
+            "docId": "module2/digital-twin-simulation"
+          }
+        ],
+        "collapsed": true,
+        "collapsible": true
+      },
+      {
+        "type": "category",
+        "label": "Module 3: The AI-Robot Brain",
+        "items": [
+          {
+            "type": "link",
+            "label": "Module 3: The AI-Robot Brain (NVIDIA Isaac)",
+            "href": "/ai-humanoid-robotics-book/docs/module3/isaac-ai-brain",
+            "docId": "module3/isaac-ai-brain"
+          }
+        ],
+        "collapsed": true,
+        "collapsible": true
+      },
+      {
+        "type": "category",
+        "label": "Module 4: Vision-Language-Action (VLA) Capstone",
+        "items": [
+          {
+            "type": "link",
+            "label": "Module 4: Vision-Language-Action (VLA) Capstone",
+            "href": "/ai-humanoid-robotics-book/docs/module4/vla-capstone",
+            "docId": "module4/vla-capstone"
+          }
+        ],
+        "collapsed": true,
+        "collapsible": true
+      }
+    ]
+  },
+  "docs": {
+    "intro": {
+      "id": "intro",
+      "title": "Introduction",
+      "description": "Welcome to the AI Humanoid Robotics Book!"
+    },
+    "module1/ros2-fundamentals": {
+      "id": "module1/ros2-fundamentals",
+      "title": "Module 1: The Robotic Nervous System (ROS 2)",
+      "description": "This chapter will introduce the fundamental concepts of ROS 2.",
+      "sidebar": "bookSidebar"
+    },
+    "module2/digital-twin-simulation": {
+      "id": "module2/digital-twin-simulation",
+      "title": "Module 2: The Digital Twin (Gazebo & Unity)",
+      "description": "This chapter will guide you through setting up and utilizing digital twin environments, focusing on physics-based simulation with Gazebo and high-fidelity visualization with Unity.",
+      "sidebar": "bookSidebar"
+    },
+    "module3/isaac-ai-brain": {
+      "id": "module3/isaac-ai-brain",
+      "title": "Module 3: The AI-Robot Brain (NVIDIA Isaac)",
+      "description": "This chapter will guide you through exploring and implementing AI perception, navigation, and sim-to-real robotics using NVIDIA Isaac technologies.",
+      "sidebar": "bookSidebar"
+    },
+    "module4/vla-capstone": {
+      "id": "module4/vla-capstone",
+      "title": "Module 4: Vision-Language-Action (VLA) Capstone",
+      "description": "This chapter will guide you through building a Vision-Language-Action (VLA) capstone project, integrating LLMs with humanoid robotics.",
+      "sidebar": "bookSidebar"
+    }
+  }
+}

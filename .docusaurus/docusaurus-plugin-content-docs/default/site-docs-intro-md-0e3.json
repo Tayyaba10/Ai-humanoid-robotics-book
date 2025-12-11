@@ -1,0 +1,15 @@
+{
+  "unversionedId": "intro",
+  "id": "intro",
+  "title": "Introduction",
+  "description": "Welcome to the AI Humanoid Robotics Book!",
+  "source": "@site/docs/intro.md",
+  "sourceDirName": ".",
+  "slug": "/intro",
+  "permalink": "/ai-humanoid-robotics-book/docs/intro",
+  "draft": false,
+  "editUrl": "https://github.com/Tayyaba10/ai-humanoid-robotics-book/tree/main/packages/create-docusaurus/templates/shared/docs/intro.md",
+  "tags": [],
+  "version": "current",
+  "frontMatter": {}
+}

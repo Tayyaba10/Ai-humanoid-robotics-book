@@ -1,0 +1,7 @@
+This is a placeholder for a screenshot of the VLA capstone demonstration.
+
+The screenshot should show:
+
+1.  The simulation environment (e.g., Isaac Sim or Gazebo) with the humanoid robot and objects.
+2.  Optionally, Rviz or another visualizer showing the robot's perception data.
+3.  Terminal windows showing the output of the `whisper_node.py` and `planner_node.py` ROS 2 nodes.

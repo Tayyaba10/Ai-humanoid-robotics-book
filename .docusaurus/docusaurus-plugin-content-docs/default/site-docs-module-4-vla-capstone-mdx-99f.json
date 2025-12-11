@@ -1,0 +1,20 @@
+{
+  "unversionedId": "module4/vla-capstone",
+  "id": "module4/vla-capstone",
+  "title": "Module 4: Vision-Language-Action (VLA) Capstone",
+  "description": "This chapter will guide you through building a Vision-Language-Action (VLA) capstone project, integrating LLMs with humanoid robotics.",
+  "source": "@site/docs/module4/vla-capstone.mdx",
+  "sourceDirName": "module4",
+  "slug": "/module4/vla-capstone",
+  "permalink": "/ai-humanoid-robotics-book/docs/module4/vla-capstone",
+  "draft": false,
+  "editUrl": "https://github.com/Tayyaba10/ai-humanoid-robotics-book/tree/main/packages/create-docusaurus/templates/shared/docs/module4/vla-capstone.mdx",
+  "tags": [],
+  "version": "current",
+  "frontMatter": {},
+  "sidebar": "bookSidebar",
+  "previous": {
+    "title": "Module 3: The AI-Robot Brain (NVIDIA Isaac)",
+    "permalink": "/ai-humanoid-robotics-book/docs/module3/isaac-ai-brain"
+  }
+}

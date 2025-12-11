@@ -26,12 +26,12 @@ description: "Task list for feature implementation"
 
 **Purpose**: Create the basic directory structure for this module.
 
-- [ ] T001 Create directory for Module 3 content at `docs/module3/`
-- [ ] T002 Create directory for Module 3 assets at `static/img/module3/`
-- [ ] T003 Create base `isaac_assets/` directory at repository root
-- [ ] T004 Create `isaac_assets/isaac_sim_project/`
-- [ ] T005 Create `isaac_assets/isaac_ros_examples/`
-- [ ] T006 Create `isaac_assets/rl_examples/`
+- [X] T001 Create directory for Module 3 content at `docs/module3/`
+- [X] T002 Create directory for Module 3 assets at `static/img/module3/`
+- [X] T003 Create base `isaac_assets/` directory at repository root
+- [X] T004 Create `isaac_assets/isaac_sim_project/`
+- [X] T005 Create `isaac_assets/isaac_ros_examples/`
+- [X] T006 Create `isaac_assets/rl_examples/`
 
 ---
 
@@ -41,10 +41,10 @@ description: "Task list for feature implementation"
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T007 Create the main chapter file `docs/module3/isaac-ai-brain.mdx`
-- [ ] T008 Add "Module 3" to the Docusaurus sidebar configuration in `sidebar.js`
-- [ ] T009 Ensure Docusaurus `docs/intro.md` is correctly linked in sidebar.
-- [ ] T010 Ensure Docusaurus `blog/welcome.md` is correctly linked.
+- [X] T007 Create the main chapter file `docs/module3/isaac-ai-brain.mdx`
+- [X] T008 Add "Module 3" to the Docusaurus sidebar configuration in `sidebar.js`
+- [X] T009 Ensure Docusaurus `docs/intro.md` is correctly linked in sidebar.
+- [X] T010 Ensure Docusaurus `blog/welcome.md` is correctly linked.
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -58,8 +58,8 @@ description: "Task list for feature implementation"
 
 ### Implementation for User Story 1
 
-- [ ] T011 [US1] Write content guiding setup of NVIDIA Isaac Sim in `docs/module3/isaac-ai-brain.mdx`
-- [ ] T012 [P] [US1] Prepare a basic Isaac Sim project with a humanoid robot model (`isaac_assets/isaac_sim_project/humanoid_nav_rl.usd`) for RL training.
+- [X] T011 [US1] Write content guiding setup of NVIDIA Isaac Sim in `docs/module3/isaac-ai-brain.mdx`
+- [ ] T012 [P] [US1] Prepare a basic Isaac Sim project with a humanoid robot model (`isaac_assets/isaac_sim_project/humanoid_nav_rl.usd`) for RL training. (MANUAL INTERVENTION REQUIRED)
 - [ ] T013 [US1] Explain reinforcement learning concepts and its application in robotics in `docs/module3/isaac-ai-brain.mdx`
 - [ ] T014 [P] [US1] Create a sample RL training script (`isaac_assets/rl_examples/nav_agent_trainer.py`) for a simple navigation task within Isaac Sim/Isaac Gym.
 - [ ] T015 [US1] Add step-by-step exercise for running the RL training script and observing robot learning in `docs/module3/isaac-ai-brain.mdx`

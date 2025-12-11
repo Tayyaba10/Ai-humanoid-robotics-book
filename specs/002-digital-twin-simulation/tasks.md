@@ -26,12 +26,12 @@ description: "Task list for feature implementation"
 
 **Purpose**: Create the basic directory structure for this module.
 
-- [ ] T001 Create directory for Module 2 content at `docs/module2/`
-- [ ] T002 Create directory for Module 2 assets at `static/img/module2/`
-- [ ] T003 Create base `simulation_assets/` directory at repository root
-- [ ] T004 Create `simulation_assets/gazebo/worlds/`
-- [ ] T005 Create `simulation_assets/gazebo/models/humanoid_robot/`
-- [ ] T006 Create `simulation_assets/unity_project/`
+- [X] T001 Create directory for Module 2 content at `docs/module2/`
+- [X] T002 Create directory for Module 2 assets at `static/img/module2/`
+- [X] T003 Create base `simulation_assets/` directory at repository root
+- [X] T004 Create `simulation_assets/gazebo/worlds/`
+- [X] T005 Create `simulation_assets/gazebo/models/humanoid_robot/`
+- [X] T006 Create `simulation_assets/unity_project/`
 
 ---
 
@@ -41,10 +41,10 @@ description: "Task list for feature implementation"
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T007 Create the main chapter file `docs/module2/digital-twin-simulation.mdx`
-- [ ] T008 Add "Module 2" to the Docusaurus sidebar configuration in `sidebar.js`
-- [ ] T009 Ensure Docusaurus `docs/intro.md` is correctly linked in sidebar
-- [ ] T010 Ensure Docusaurus `blog/welcome.md` is correctly linked
+- [X] T007 Create the main chapter file `docs/module2/digital-twin-simulation.mdx`
+- [X] T008 Add "Module 2" to the Docusaurus sidebar configuration in `sidebar.js`
+- [X] T009 Ensure Docusaurus `docs/intro.md` is correctly linked in sidebar
+- [X] T010 Ensure Docusaurus `blog/welcome.md` is correctly linked
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -58,15 +58,15 @@ description: "Task list for feature implementation"
 
 ### Implementation for User Story 1
 
-- [ ] T011 [US1] Write introduction to Gazebo, physics-based simulation concepts in `docs/module2/digital-twin-simulation.mdx`
-- [ ] T012 [US1] Explain creating a `.world` file for Gazebo in `docs/module2/digital-twin-simulation.mdx`
-- [ ] T013 [P] [US1] Create a sample Gazebo world file `simulation_assets/gazebo/worlds/humanoid_robot.world`
-- [ ] T014 [US1] Explain importing and configuring URDF/SDF robot models in Gazebo in `docs/module2/digital-twin-simulation.mdx`
-- [ ] T015 [P] [US1] Create a sample `humanoid_robot.sdf` (or use existing URDF and convert) in `simulation_assets/gazebo/models/humanoid_robot/`
-- [ ] T016 [US1] Provide instructions for spawning the robot model in Gazebo using a ROS 2 launch file in `docs/module2/digital-twin-simulation.mdx`
-- [ ] T017 [P] [US1] Create a ROS 2 launch file `src/ros2_examples/spawn_humanoid.launch.py` to spawn the robot in Gazebo.
-- [ ] T018 [US1] Add step-by-step exercise for controlling the robot via ROS 2 topics in `docs/module2/digital-twin-simulation.mdx`
-- [ ] T019 [P] [US1] Create a simple ROS 2 Python node `src/ros2_examples/robot_commander.py` to publish velocity commands.
+- [X] T011 [US1] Write introduction to Gazebo, physics-based simulation concepts in `docs/module2/digital-twin-simulation.mdx`
+- [X] T012 [US1] Explain creating a `.world` file for Gazebo in `docs/module2/digital-twin-simulation.mdx`
+- [X] T013 [P] [US1] Create a sample Gazebo world file `simulation_assets/gazebo/worlds/humanoid_robot.world`
+- [X] T014 [US1] Explain importing and configuring URDF/SDF robot models in Gazebo in `docs/module2/digital-twin-simulation.mdx`
+- [X] T015 [P] [US1] Create a sample `humanoid_robot.sdf` (or use existing URDF and convert) in `simulation_assets/gazebo/models/humanoid_robot/`
+- [X] T016 [US1] Provide instructions for spawning the robot model in Gazebo using a ROS 2 launch file in `docs/module2/digital-twin-simulation.mdx`
+- [X] T017 [P] [US1] Create a ROS 2 launch file `src/ros2_examples/spawn_humanoid.launch.py` to spawn the robot in Gazebo.
+- [X] T018 [US1] Add step-by-step exercise for controlling the robot via ROS 2 topics in `docs/module2/digital-twin-simulation.mdx`
+- [X] T019 [P] [US1] Create a simple ROS 2 Python node `src/ros2_examples/robot_commander.py` to publish velocity commands.
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently. The core chapter content and code examples are in place.
 
@@ -80,9 +80,9 @@ description: "Task list for feature implementation"
 
 ### Implementation for User Story 2
 
-- [ ] T020 [US2] Write content explaining Gazebo-to-Unity connection for visualization in `docs/module2/digital-twin-simulation.mdx`
-- [ ] T021 [US2] Detail ROS 2 - Unity integration (e.g., using `ROS-TCP-Connector`, `Unity-Robotics-Hub`) in `docs/module2/digital-twin-simulation.mdx`
-- [ ] T022 [P] [US2] Setup a basic Unity project (`simulation_assets/unity_project/`) configured to receive ROS 2 data.
+- [X] T020 [US2] Write content explaining Gazebo-to-Unity connection for visualization in `docs/module2/digital-twin-simulation.mdx`
+- [X] T021 [US2] Detail ROS 2 - Unity integration (e.g., using `ROS-TCP-Connector`, `Unity-Robotics-Hub`) in `docs/module2/digital-twin-simulation.mdx`
+- [ ] T022 [P] [US2] Setup a basic Unity project (`simulation_assets/unity_project/`) configured to receive ROS 2 data. (MANUAL INTERVENTION REQUIRED)
 - [ ] T023 [US2] Add step-by-step exercise for mirroring Gazebo simulation to Unity visualization in `docs/module2/digital-twin-simulation.mdx`
 - [ ] T024 [P] [US2] Capture and embed a screenshot of the Unity visualization environment in `static/img/module2/unity_visualization_screenshot.png`
 

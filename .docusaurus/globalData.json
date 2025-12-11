@@ -1,0 +1,52 @@
+{
+  "docusaurus-plugin-content-docs": {
+    "default": {
+      "path": "/ai-humanoid-robotics-book/docs",
+      "versions": [
+        {
+          "name": "current",
+          "label": "Next",
+          "isLast": true,
+          "path": "/ai-humanoid-robotics-book/docs",
+          "mainDocId": "module1/ros2-fundamentals",
+          "docs": [
+            {
+              "id": "intro",
+              "path": "/ai-humanoid-robotics-book/docs/intro"
+            },
+            {
+              "id": "module1/ros2-fundamentals",
+              "path": "/ai-humanoid-robotics-book/docs/module1/ros2-fundamentals",
+              "sidebar": "bookSidebar"
+            },
+            {
+              "id": "module2/digital-twin-simulation",
+              "path": "/ai-humanoid-robotics-book/docs/module2/digital-twin-simulation",
+              "sidebar": "bookSidebar"
+            },
+            {
+              "id": "module3/isaac-ai-brain",
+              "path": "/ai-humanoid-robotics-book/docs/module3/isaac-ai-brain",
+              "sidebar": "bookSidebar"
+            },
+            {
+              "id": "module4/vla-capstone",
+              "path": "/ai-humanoid-robotics-book/docs/module4/vla-capstone",
+              "sidebar": "bookSidebar"
+            }
+          ],
+          "draftIds": [],
+          "sidebars": {
+            "bookSidebar": {
+              "link": {
+                "path": "/ai-humanoid-robotics-book/docs/module1/ros2-fundamentals",
+                "label": "module1/ros2-fundamentals"
+              }
+            }
+          }
+        }
+      ],
+      "breadcrumbs": true
+    }
+  }
+}

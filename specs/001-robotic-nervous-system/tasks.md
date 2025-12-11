@@ -26,9 +26,9 @@ description: "Task list for feature implementation"
 
 **Purpose**: Create the basic directory structure for this module.
 
-- [ ] T001 Create directory for Module 1 content at `docs/module1/`
-- [ ] T002 Create directory for Module 1 assets at `static/img/module1/`
-- [ ] T003 Create directory for ROS 2 examples at `src/ros2_examples/`
+- [X] T001 Create directory for Module 1 content at `docs/module1/`
+- [X] T002 Create directory for Module 1 assets at `static/img/module1/`
+- [X] T003 Create directory for ROS 2 examples at `src/ros2_examples/`
 
 ---
 
@@ -38,12 +38,12 @@ description: "Task list for feature implementation"
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T004 Create the main chapter file `docs/module1/ros2-fundamentals.mdx`
-- [ ] T005 Add "Module 1" to the Docusaurus sidebar configuration in `sidebar.js`
-- [ ] T006 Ensure `docs/intro.md` exists and is linked in sidebar
-- [ ] T007 Ensure `blog/welcome.md` exists and is linked
-- [ ] T008 Specify exact Python 3.10 version in `plans/001-robotic-nervous-system/plan.md`
-- [ ] T009 Specify exact Ubuntu 22.04 LTS version in `plans/001-robotic-nervous-system/plan.md`
+- [X] T004 Create the main chapter file `docs/module1/ros2-fundamentals.mdx`
+- [X] T005 Add "Module 1" to the Docusaurus sidebar configuration in `sidebar.js`
+- [X] T006 Ensure `docs/intro.md` exists and is linked in sidebar
+- [X] T007 Ensure `blog/welcome.md` exists and is correctly linked.
+- [X] T008 Specify exact Python 3.10 version in `plans/001-robotic-nervous-system/plan.md`
+- [X] T009 Specify exact Ubuntu 22.04 LTS version in `plans/001-robotic-nervous-system/plan.md`
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -57,13 +57,13 @@ description: "Task list for feature implementation"
 
 ### Implementation for User Story 1
 
-- [ ] T010 [US1] Write introduction to ROS 2 concepts (Nodes, Topics, Services, Actions) in `docs/module1/ros2-fundamentals.mdx`
-- [ ] T011 [P] [US1] Create a simple publisher node Python script `src/ros2_examples/m1_publisher.py`
-- [ ] T012 [P] [US1] Create a simple subscriber node Python script `src/ros2_examples/m1_subscriber.py`
-- [ ] T013 [US1] Add a step-by-step exercise for running the publisher/subscriber in `docs/module1/ros2-fundamentals.mdx`
-- [ ] T014 [P] [US1] Create a diagram illustrating the pub/sub architecture and save it to `static/img/module1/pub_sub_diagram.svg`
-- [ ] T015 [US1] Embed the pub/sub diagram into `docs/module1/ros2-fundamentals.mdx`
-- [ ] T016 [P] [US1] Create ROS 2 package 'my_ros2_package' using 'ros2 pkg create --build-type ament_python my_ros2_package --dependencies rclpy std_msgs' in `~/ros2_ws/src/`
+- [X] T010 [US1] Write introduction to ROS 2 concepts (Nodes, Topics, Services, Actions) in `docs/module1/ros2-fundamentals.mdx`
+- [X] T011 [P] [US1] Create a simple publisher node Python script `src/ros2_examples/m1_publisher.py`
+- [X] T012 [P] [US1] Create a simple subscriber node Python script `src/ros2_examples/m1_subscriber.py`
+- [X] T013 [US1] Add a step-by-step exercise for running the publisher/subscriber in `docs/module1/ros2-fundamentals.mdx`
+- [X] T014 [P] [US1] Create a diagram illustrating the pub/sub architecture and save it to `static/img/module1/pub_sub_diagram.svg`
+- [X] T015 [US1] Embed the pub/sub diagram into `docs/module1/ros2-fundamentals.mdx`
+- [ ] T016 [P] [US1] Create ROS 2 package 'my_ros2_package' using 'ros2 pkg create --build-type ament_python my_ros2_package --dependencies rclpy std_msgs' in `~/ros2_ws/src/` (FAILED - ROS 2 environment not sourced)
 - [ ] T017 [US1] Adapt `m1_publisher.py` and `m1_subscriber.py` to `my_ros2_package/my_ros2_package/`
 - [ ] T018 [US1] Update `~/ros2_ws/src/my_ros2_package/setup.py` to include console_scripts entry points for publisher and subscriber.
 - [ ] T019 [US1] Add instructions for building and running the ROS 2 package to `docs/module1/ros2-fundamentals.mdx`

@@ -1,0 +1,14 @@
+This is a placeholder for a diagram illustrating the VLA data flow.
+
+The diagram should show the following components and connections:
+
+1.  **Microphone** (Input) -> **whisper_node.py** (ROS 2 Node)
+2.  **whisper_node.py** -> **OpenAI Whisper API** (External API Call)
+3.  **OpenAI Whisper API** -> **whisper_node.py** (API Response)
+4.  **whisper_node.py** -> **/voice_transcript** (ROS 2 Topic)
+5.  **/voice_transcript** -> **planner_node.py** (ROS 2 Node)
+6.  **planner_node.py** -> **Navigation Action Server** (ROS 2 Action Goal)
+7.  **planner_node.py** -> **Perception Action Server** (ROS 2 Action Goal)
+8.  **planner_node.py** -> **Manipulation Action Server** (ROS 2 Action Goal)
+9.  **Navigation/Perception/Manipulation Action Servers** -> **planner_node.py** (Action Feedback/Result)
+10. **Robot Hardware/Simulation** <-> **Action Servers** (Bi-directional communication)

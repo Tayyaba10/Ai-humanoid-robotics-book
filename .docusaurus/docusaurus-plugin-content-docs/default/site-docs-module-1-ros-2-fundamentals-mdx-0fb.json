@@ -1,0 +1,20 @@
+{
+  "unversionedId": "module1/ros2-fundamentals",
+  "id": "module1/ros2-fundamentals",
+  "title": "Module 1: The Robotic Nervous System (ROS 2)",
+  "description": "This chapter will introduce the fundamental concepts of ROS 2.",
+  "source": "@site/docs/module1/ros2-fundamentals.mdx",
+  "sourceDirName": "module1",
+  "slug": "/module1/ros2-fundamentals",
+  "permalink": "/ai-humanoid-robotics-book/docs/module1/ros2-fundamentals",
+  "draft": false,
+  "editUrl": "https://github.com/Tayyaba10/ai-humanoid-robotics-book/tree/main/packages/create-docusaurus/templates/shared/docs/module1/ros2-fundamentals.mdx",
+  "tags": [],
+  "version": "current",
+  "frontMatter": {},
+  "sidebar": "bookSidebar",
+  "next": {
+    "title": "Module 2: The Digital Twin (Gazebo & Unity)",
+    "permalink": "/ai-humanoid-robotics-book/docs/module2/digital-twin-simulation"
+  }
+}

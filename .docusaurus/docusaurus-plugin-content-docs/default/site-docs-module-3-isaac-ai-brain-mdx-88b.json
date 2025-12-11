@@ -1,0 +1,24 @@
+{
+  "unversionedId": "module3/isaac-ai-brain",
+  "id": "module3/isaac-ai-brain",
+  "title": "Module 3: The AI-Robot Brain (NVIDIA Isaac)",
+  "description": "This chapter will guide you through exploring and implementing AI perception, navigation, and sim-to-real robotics using NVIDIA Isaac technologies.",
+  "source": "@site/docs/module3/isaac-ai-brain.mdx",
+  "sourceDirName": "module3",
+  "slug": "/module3/isaac-ai-brain",
+  "permalink": "/ai-humanoid-robotics-book/docs/module3/isaac-ai-brain",
+  "draft": false,
+  "editUrl": "https://github.com/Tayyaba10/ai-humanoid-robotics-book/tree/main/packages/create-docusaurus/templates/shared/docs/module3/isaac-ai-brain.mdx",
+  "tags": [],
+  "version": "current",
+  "frontMatter": {},
+  "sidebar": "bookSidebar",
+  "previous": {
+    "title": "Module 2: The Digital Twin (Gazebo & Unity)",
+    "permalink": "/ai-humanoid-robotics-book/docs/module2/digital-twin-simulation"
+  },
+  "next": {
+    "title": "Module 4: Vision-Language-Action (VLA) Capstone",
+    "permalink": "/ai-humanoid-robotics-book/docs/module4/vla-capstone"
+  }
+}
