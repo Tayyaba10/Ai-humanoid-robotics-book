@@ -1,0 +1,124 @@
+---
+sidebar_position: 1
+---
+
+# Chapter 1: The Robotic Nervous System (ROS 2)
+
+Welcome to the world of robotics! This chapter introduces the Robot Operating System (ROS 2), the foundational software that will act as the nervous system for our humanoid robot. Understanding ROS 2 is the first and most critical step in our journey.
+
+## What is ROS 2?
+
+ROS 2 is a flexible framework for writing robot software. It is a set of software libraries and tools that help you build robot applications, from drivers to state-of-the-art algorithms. The underlying goal of ROS is to standardize and simplify the process of programming complex robotic systems.
+
+At its core, ROS 2 facilitates communication between different parts of your robot's software, which are organized into discrete processes called **nodes**. This modular, message-passing architecture is the key to building scalable and maintainable robotics applications.
+
+## The ROS 2 Graph: A Network of Nodes
+
+![ROS 2 Architecture](/img/module1/ros2_architecture.svg)
+
+The **ROS 2 Graph** is the network of all the ROS 2 nodes in your system and the connections between them. Let's break down its fundamental components.
+
+### Nodes
+
+A **node** is the primary unit of computation in ROS 2. You can think of a node as a small, independent program that performs a specific task. For example, in a humanoid robot, you might have:
+- A `camera_driver` node that publishes video frames.
+- A `lidar_driver` node that publishes laser scan data.
+- A `perception` node that processes images to detect objects.
+- A `navigation` node that plans paths.
+- A `motor_controller` node that moves the robot's limbs.
+
+Keeping nodes specialized makes your system modular and easier to debug.
+
+### Communication Concepts
+
+Nodes communicate with each other using a few key mechanisms:
+
+| Type      | Communication Style  | Use Case                                           | Analogy                  |
+|-----------|----------------------|----------------------------------------------------|--------------------------|
+| **Topics**  | Publisher/Subscriber | Continuous data streams (e.g., sensor data, state) | A radio broadcast        |
+| **Services**| Client/Server (Req/Res) | Requesting a specific action and getting a result  | Making a phone call      |
+| **Actions** | Client/Server (Async)  | Long-running, feedback-providing tasks (e.g., navigation) | Ordering a pizza for delivery |
+
+#### Topics
+Topics are the most common communication method. Nodes called **publishers** send data to a topic, and nodes called **subscribers** receive that data. Many nodes can subscribe to the same topic. This is a one-to-many, asynchronous communication model.
+
+#### Services
+Services are for request-response interactions. A **service client** node sends a single request to a **service server** node and waits for a single response. This is a synchronous, one-to-one communication.
+
+#### Actions
+Actions are for long-running tasks that require feedback. An **action client** sends a goal to an **action server** (e.g., "walk forward 1 meter"). The server begins executing the goal and can provide continuous feedback (e.g., "I have walked 0.5 meters") and a final result. The client can also request to cancel the goal.
+
+## Hands-On: Your First Pub/Sub System
+
+Theory is great, but let's see it in action. We'll run a simple publisher and subscriber to demonstrate topic communication.
+
+1.  **Open two new terminals.** Remember to source your ROS 2 installation in each one: `source /opt/ros/humble/setup.bash`.
+
+2.  **In the first terminal, run the publisher:**
+    This node will publish a "Hello World" message with a counter to the `chatter` topic every second.
+    ```bash
+    python src/ros2_examples/m1_publisher.py
+    ```
+    You will see:
+    ```
+    [INFO] [minimal_publisher]: Publishing: "Hello World: 0"
+    [INFO] [minimal_publisher]: Publishing: "Hello World: 1"
+    ...
+    ```
+
+3.  **In the second terminal, run the subscriber:**
+    This node will subscribe to the `chatter` topic and print the messages it receives.
+    ```bash
+    python src/ros2_examples/m1_subscriber.py
+    ```
+    You will see:
+    ```
+    [INFO] [minimal_subscriber]: I heard: "Hello World: 0"
+    [INFO] [minimal_subscriber]: I heard: "Hello World: 1"
+    ...
+    ```
+
+You have just created a simple, distributed system! The two nodes are running independently and communicating through a ROS 2 topic.
+
+## Modeling Your Robot: URDF
+
+To work with a robot in ROS 2, you need a way to describe it. The **Unified Robot Description Format (URDF)** is an XML standard for representing a robot's physical structure.
+
+A URDF model is composed of **links** (the rigid parts) and **joints** (which connect links and define their motion).
+
+Here is a snippet from a simple URDF for a humanoid:
+```xml
+<robot name="simple_humanoid">
+  <!-- The main body of the robot -->
+  <link name="torso">
+    <visual>
+      <geometry>
+        <box size="0.2 0.3 0.5"/>
+      </geometry>
+    </visual>
+  </link>
+
+  <!-- The head -->
+  <link name="head">
+    <visual>
+      <geometry>
+        <sphere radius="0.1"/>
+      </geometry>
+    </visual>
+  </link>
+
+  <!-- Connects the head to the torso -->
+  <joint name="neck_joint" type="revolute">
+    <parent link="torso"/>
+    <child link="head"/>
+    <origin xyz="0 0 0.3" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="10" velocity="1.0" lower="-1.57" upper="1.57"/>
+  </joint>
+</robot>
+```
+This defines a `torso` link and a `head` link, connected by a `neck_joint` that can revolve around the Z-axis.
+
+## Next Steps
+
+In the next chapter, we will dive deeper into creating your own ROS 2 packages, defining custom message types, and building a more complex robotic system from scratch.

@@ -1,0 +1,152 @@
+---
+sidebar_position: 1
+---
+
+# Chapter 1: The Digital Twin
+
+In robotics, a **Digital Twin** is a virtual replica of a physical robot and its environment. It's not just a 3D model; it's a dynamic, physics-based simulation that mirrors the real world. This virtual sandbox is essential for developing, testing, and deploying robot behaviors safely and efficiently.
+
+## Why Do We Need Simulation?
+
+Developing on a physical robot is slow, expensive, and risky. A single bug in your code could cause the robot to collide with a wall, damaging itself or its surroundings. Simulation allows us to:
+
+- **Develop and Test Safely**: Iterate on control, navigation, and perception algorithms in a virtual environment where mistakes have no physical consequences.
+- **Accelerate Development**: Run thousands of tests in parallel, far faster than real-time, to validate software robustness.
+- **Generate Synthetic Data**: Create perfectly labeled data from simulated sensors (like cameras and LiDAR) to train machine learning models.
+- **Design and Prototype**: Experiment with different robot designs and sensor placements before committing to hardware.
+
+Our primary tool for creating this digital twin will be **Gazebo**.
+
+## Gazebo: The Physics Engine
+
+![Gazebo Logo](https://gazebosim.org/assets/images/gazebo-logo-grey-background-white-text.png)
+
+Gazebo is a powerful 3D robotics simulator. It acts as the physics-based core of our digital twin, modeling gravity, friction, and collisions. It is the environment where our virtual robot will live, sense, and act.
+
+## Describing the World: URDF vs. SDF
+
+To place objects and robots into our simulation, we need to describe them. There are two common formats for this:
+
+| Format | Description | Primary Use Case |
+|--------|-------------|------------------|
+| **URDF** (Unified Robot Description Format) | A ROS-standard XML format focused on describing the **kinematic and dynamic** properties of a single robot (its links and joints). | Defining a robot's structure for use across the ROS ecosystem. |
+| **SDF** (Simulation Description Format) | An XML format native to Gazebo that can describe **entire worlds**, including robots, static objects, lighting, physics, and sensors. | Defining a complete simulation environment in Gazebo. |
+
+While Gazebo prefers SDF, it can automatically convert URDF files for use in the simulation. For this book, we will primarily use URDF for our robot and SDF for the world it lives in.
+
+## Hands-On: Creating a Gazebo World
+
+A Gazebo `.world` file is an SDF file that defines everything in your simulation. Let's create a simple one.
+
+1.  Create a file named `my_world.world` inside the `simulation_assets/gazebo/worlds/` directory.
+
+2.  Add the following content:
+    ```xml
+    <?xml version="1.0" ?>
+    <sdf version="1.7">
+      <world name="default">
+        <!-- Add a light source -->
+        <include>
+          <uri>model://sun</uri>
+        </include>
+        <!-- Add a ground plane -->
+        <include>
+          <uri>model://ground_plane</uri>
+        </include>
+
+        <!-- Define the physics properties -->
+        <physics type="ode">
+          <real_time_update_rate>1000.0</real_time_update_rate>
+          <max_step_size>0.001</max_step_size>
+        </physics>
+
+        <!-- Add a simple obstacle -->
+        <model name="simple_box">
+            <pose>2 0 0.5 0 0 0</pose>
+            <link name="link">
+                <collision name="collision">
+                    <geometry><box><size>1 1 1</size></box></geometry>
+                </collision>
+                <visual name="visual">
+                    <geometry><box><size>1 1 1</size></box></geometry>
+                </visual>
+            </link>
+        </model>
+      </world>
+    </sdf>
+    ```
+
+3.  **To run your world**, open a terminal and execute:
+    ```bash
+    gazebo simulation_assets/gazebo/worlds/my_world.world
+    ```
+    This will open the Gazebo simulator, and you should see a ground plane and a box.
+
+## Spawning a Robot with ROS 2
+
+To get our robot into the simulation and control it with ROS 2, we use a **launch file**. A launch file is a script that starts up multiple programs at once—in our case, Gazebo and the necessary ROS 2 nodes.
+
+The key node is `ros_gz_sim`'s `create` executable, which can spawn an SDF or URDF model into a running Gazebo simulation.
+
+Here is a conceptual Python launch file (`spawn_humanoid.launch.py`) that demonstrates the process:
+
+```python
+import os
+from ament_index_python.packages import get_package_share_directory
+from launch import LaunchDescription
+from launch.actions import IncludeLaunchDescription
+from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch_ros.actions import Node
+
+def generate_launch_description():
+    # Path to the Gazebo launch file
+    gazebo_launch_file = os.path.join(
+        get_package_share_directory('ros_gz_sim'), 'launch', 'gz_sim.launch.py'
+    )
+
+    # Path to your world file
+    world_file = os.path.join(
+        # This should point to your simulation_assets directory
+        # For a real package, you'd use get_package_share_directory
+        'simulation_assets', 'gazebo', 'worlds', 'my_world.world'
+    )
+
+    # Path to your robot's URDF file
+    urdf_file = os.path.join(
+        'src', 'ros2_examples', 'simple_humanoid.urdf'
+    )
+
+    # 1. Launch Gazebo
+    launch_gazebo = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(gazebo_launch_file),
+        launch_arguments={'gz_args': f'-r {world_file}'}.items(),
+    )
+
+    # 2. Spawn the robot from the URDF file
+    spawn_robot = Node(
+        package='ros_gz_sim',
+        executable='create',
+        arguments=[
+            '-file', urdf_file,
+            '-name', 'humanoid_robot',
+            '-z', '1.0' # Spawn 1 meter above the ground
+        ],
+        output='screen',
+    )
+
+    return LaunchDescription([
+        launch_gazebo,
+        spawn_robot
+    ])
+```
+This launch file first starts Gazebo with our custom world and then calls the `create` service to add our robot, which is defined in a URDF file.
+
+## Next Level: High-Fidelity Visualization
+
+While Gazebo provides good-enough visuals for most development, sometimes you need photorealism for marketing, user studies, or training advanced vision models. For this, we can connect our Gazebo simulation to a high-end game engine like **Unity**.
+
+This works by creating a "headless" digital twin in Gazebo (physics) and streaming the state of the world to Unity (graphics). The **Unity Robotics Hub** provides tools to facilitate this connection, allowing you to render your robot and its environment with stunning visual fidelity. This is an advanced topic that we will touch on in later modules.
+
+## Next Steps
+
+Now that we understand the basics of creating a simulated world and spawning a robot in it, the next chapter will focus on making that robot move by sending commands from a ROS 2 node.

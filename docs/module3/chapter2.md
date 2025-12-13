@@ -1,0 +1,124 @@
+---
+sidebar_position: 2
+---
+
+# Chapter 2: Hands-On with Isaac Sim and ROS 2
+
+This chapter is a hands-on tutorial that will bridge the gap between Isaac Sim and ROS 2. We will load a robot in Isaac Sim, activate its camera, stream the video feed to ROS 2, and process it with a custom node.
+
+## Prerequisites
+
+- NVIDIA Isaac Sim installed via the Omniverse Launcher.
+- A working ROS 2 Humble installation.
+
+## Step 1: Load a Robot in Isaac Sim
+
+For simplicity, we will use one of the pre-built examples in Isaac Sim.
+
+1.  Launch NVIDIA Isaac Sim.
+2.  From the top menu, go to `File` -> `Open`.
+3.  Navigate to the Isaac Sim assets directory. This is typically in `~/.local/share/ov/pkg/isaac_sim-<version>/ros2_workspace/src/isaac_ros_bridge/tutorials/`.
+4.  Open the file `carter_warehouse_navigation.usd`. This will load a pre-made scene with a differential drive robot named Carter in a warehouse environment.
+
+![Carter Robot in Isaac Sim](./img/module3/carter_in_isaac.png)
+
+## Step 2: Enable the ROS 2 Bridge
+
+The key to connecting Isaac Sim with ROS 2 is the ROS 2 Bridge, which is built into the simulator.
+
+1.  With the Carter scene loaded, go to the `Window` menu at the top and ensure that `ROS 2 Bridge` is checked. This will open the ROS 2 Bridge panel.
+2.  In the ROS 2 Bridge panel, click the toggle switch to **enable** the bridge.
+
+Once enabled, Isaac Sim will immediately start publishing data from the simulated robot's sensors (like its camera and LiDAR) to ROS 2 topics. It will also subscribe to topics for robot control, like `/cmd_vel`.
+
+## Step 3: Verify the Camera Stream in ROS 2
+
+Let's check if we're receiving the camera data in ROS 2. The Carter robot has a front-facing camera that publishes to the `/front/stereo_camera/left/image_raw` topic.
+
+1.  Open a new terminal and source your ROS 2 installation:
+    ```bash
+    source /opt/ros/humble/setup.bash
+    ```
+2.  Use the `ros2 topic` command to see information about the camera topic:
+    ```bash
+    ros2 topic info /front/stereo_camera/left/image_raw
+    ```
+    You should see that there is 1 publisher (Isaac Sim) and 0 subscribers.
+
+3.  Now, let's visualize the data. You can use a tool like `rviz2` or simply echo the topic to see the raw data scroll by. A simpler way is to check the topic's publishing frequency:
+    ```bash
+    ros2 topic hz /front/stereo_camera/left/image_raw
+    ```
+    You should see a message indicating that messages are being published at a steady rate (e.g., "average rate: 30.000hz"). This confirms that data is flowing from Isaac Sim to ROS 2.
+
+## Step 4: Create a Simple ROS 2 Perception Node
+
+Now, we'll create a ROS 2 node that subscribes to this image topic. This demonstrates the "brain" of our robot receiving sensory input.
+
+Create a new file named `simple_perception.py` in your `src/ros2_examples/` directory.
+
+```python
+import rclpy
+from rclpy.node import Node
+from sensor_msgs.msg import Image
+
+class SimplePerceptionNode(Node):
+    """
+A simple ROS 2 node that subscribes to an image topic
+and prints the image's dimensions.
+"""
+    def __init__(self):
+        super().__init__('simple_perception_node')
+        self.subscription = self.create_subscription(
+            Image,
+            '/front/stereo_camera/left/image_raw',
+            self.image_callback,
+            10)
+        self.subscription  # prevent unused variable warning
+
+    def image_callback(self, msg):
+        # This callback is executed every time a new image is received.
+        self.get_logger().info(
+            f'Received image with resolution: {msg.width}x{msg.height}'
+        )
+
+def main(args=None):
+    rclpy.init(args=args)
+    perception_node = SimplePerceptionNode()
+    rclpy.spin(perception_node)
+    perception_node.destroy_node()
+    rclpy.shutdown()
+
+if __name__ == '__main__':
+    main()
+```
+This node is very simple: it subscribes to the camera topic and prints a log message every time it receives an image.
+
+## Step 5: Run Your Perception Node
+
+1.  Open a new terminal.
+2.  Source your ROS 2 installation.
+3.  Navigate to your project root (`D:\book`) and run the Python script:
+    ```bash
+    python src/ros2_examples/simple_perception.py
+    ```
+
+You should now see output in your terminal like this:
+```
+[INFO] [simple_perception_node]: Received image with resolution: 1280x720
+[INFO] [simple_perception_node]: Received image with resolution: 1280x720
+...
+```
+This confirms that your ROS 2 node is successfully receiving and processing sensor data generated in Isaac Sim.
+
+## The Full Picture
+
+You have just created a complete data pipeline from a high-fidelity simulator to a custom robotics application node:
+
+**Isaac Sim (Sensor)** -> **ROS 2 Bridge** -> **ROS 2 Topic** -> **Your Node (Brain)**
+
+This is the fundamental workflow for developing AI-powered robots. You can now replace `simple_perception.py` with any complex AI algorithm (object detection, segmentation, etc.), and it will work on the data generated by Isaac Sim.
+
+## Next Steps
+
+In the final module, we will create a capstone project that brings everything together. We'll use perception to make a decision and then send a command back to the robot in Isaac Sim to make it act in its virtual world.
